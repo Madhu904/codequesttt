@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CodeQuest - Dashboard</title>
+
+    <!-- Django static CSS link -->
+    <link rel="stylesheet" href="{% static 'game/style.css' %}">
+</head>
+<body class="dark-bg">
+
+    <div class="container dashboard-container">
+        <div class="dashboard-header">
+            <h1 class="game-title">CodeQuest</h1>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+        <div class="profile-section">
+            <div>
+                <span id="profile-username"></span>
+                <span id="profile-rank" class="rank-badge"></span>
+            </div>
+
+            <div class="xp-bar-container">
+                <div id="xp-bar" class="xp-bar"></div>
+                <span id="xp-label"></span>
+            </div>
+
+            <div>
+                <span>Language: </span>
+                <span id="profile-language"></span>
+            </div>
+        </div>
+
+        <div class="levels-section">
+            <h2>Levels</h2>
+            <ul id="levels-list"></ul>
+        </div>
+    </div>
+
+    <!-- Django static JS link -->
+    <script src="{% static 'game/app.js' %}"></script>
+</body>
+</html>
