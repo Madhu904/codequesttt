@@ -4,52 +4,43 @@
 <head>
     <meta charset="UTF-8">
     <title>CodeQuest - Level</title>
-
-    <!-- Django static CSS -->
-    <link rel="stylesheet" href="{% static 'game/style.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'game/style.css' %}">
 </head>
-<body class="dark-bg">
-
-    <div class="container level-container">
+<body class="light-theme pc-mode pattern-bg">
+    <div class="container level-container glass-card">
         <div class="dashboard-header">
+            <div class="logo-circle small">
+                <span class="logo-icon">&#128187;</span>
+            </div>
             <h1 class="game-title">CodeQuest</h1>
             <button class="logout-btn" onclick="logout()">Logout</button>
         </div>
-
         <div id="level-content">
             <h2 id="level-title"></h2>
-
             <div class="story-block">
                 <h3>Story</h3>
                 <p id="level-story"></p>
             </div>
-
             <div class="syntax-block">
                 <h3>Syntax</h3>
                 <pre id="level-syntax"></pre>
             </div>
-
             <div class="example-block">
                 <h3>Example</h3>
                 <pre id="level-example"></pre>
             </div>
-
             <div class="quiz-block">
                 <h3>Quiz</h3>
                 <p id="level-quiz"></p>
             </div>
-
             <button class="hint-btn" onclick="showHint()">Show Hint</button>
-
             <div class="code-editor-block">
-                <textarea id="code-editor" placeholder="Type your code here..."></textarea>
+                <textarea id="code-editor" class="editor-highlight" placeholder="Type your code here..."></textarea>
                 <button class="submit-btn" onclick="submitCode()">Submit</button>
             </div>
-
             <div id="submission-result"></div>
         </div>
     </div>
-
     <div id="hint-modal" class="modal">
         <div class="modal-content">
             <span class="close" onclick="closeHint()">&times;</span>
@@ -57,8 +48,6 @@
             <p id="hint-text"></p>
         </div>
     </div>
-
-    <!-- Django static JS -->
     <script src="{% static 'game/app.js' %}"></script>
 </body>
 </html>

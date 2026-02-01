@@ -4,6 +4,165 @@ body.dark-bg {
     font-family: 'Segoe UI', 'Consolas', monospace;
     margin: 0;
     min-height: 100vh;
+    /* fallback for pattern */
+    background-repeat: repeat;
+}
+
+/* ----------------- LIGHT / PC MODE ----------------- */
+body.light-theme {
+    background: #f6f8fb;
+    color: #222;
+}
+
+body.light-theme .pattern-bg {
+    background: repeating-linear-gradient(135deg,#f6f8fb 0px,#f6f8fb 40px,#eef2f6 40px,#eef2f6 80px);
+}
+
+/* PC mode: full-width desktop layout */
+body.pc-mode .container {
+    max-width: none;
+    width: calc(100% - 80px);
+    margin: 20px 40px;
+    padding: 18px 22px;
+}
+
+/* Compact sizing in PC mode */
+body.pc-mode input, body.pc-mode select, body.pc-mode textarea, body.pc-mode button {
+    padding: 8px;
+    font-size: 0.95em;
+}
+
+body.pc-mode .game-title { font-size: 1.6em; }
+body.pc-mode .logo-circle { width: 54px; height: 54px; }
+body.pc-mode .avatar-circle { width: 36px; height: 36px; }
+
+/* Light theme card and controls */
+body.light-theme .glass-card {
+    background: rgba(255,255,255,0.92);
+    box-shadow: 0 6px 20px rgba(30,40,80,0.08);
+    border: 1px solid rgba(30,40,80,0.06);
+}
+
+body.light-theme .logo-circle {
+    background: linear-gradient(135deg, #a7e9ff 60%, #7fb8ff 100%);
+    box-shadow: none;
+}
+
+body.light-theme .avatar-circle {
+    background: linear-gradient(135deg, #7fb8ff 60%, #a7e9ff 100%);
+    box-shadow: none;
+}
+
+body.light-theme input, body.light-theme select, body.light-theme textarea {
+    background: #fff;
+    color: #222;
+    border: 1px solid #e3e8ef;
+}
+
+body.light-theme button {
+    background: linear-gradient(90deg, #8fcfff 0%, #6b9efb 100%);
+    color: #fff;
+}
+
+body.light-theme .logout-btn { background: #ff7b7b; color: #fff; }
+
+body.light-theme .profile-section,
+body.light-theme .story-block, .body.light-theme .syntax-block, .body.light-theme .example-block, .body.light-theme .quiz-block {
+    background: #fff;
+    color: #222;
+    box-shadow: 0 2px 8px rgba(30,40,80,0.04);
+}
+
+/* Smaller card, tighter spacing for a compact PC look */
+.container { max-width: 1200px; width: calc(100% - 80px); margin: 24px auto; padding: 22px 20px; }
+.logo-circle { width: 56px; height: 56px; }
+.game-title { font-size: 1.9em; }
+.container, .level-container { border-radius: 12px; }
+
+/* keep responsive rules for small screens */
+@media (max-width: 600px) {
+    .container, .level-container {
+        max-width: 98vw;
+        padding: 12px 4vw;
+    }
+    .modal-content { padding: 16px 8px; }
+    .logo-circle, .logo-circle.small { width: 38px; height: 38px; }
+    .avatar-circle { width: 32px; height: 32px; }
+}
+
+.pattern-bg {
+    background: repeating-linear-gradient(
+        135deg,
+        #181c24 0px,
+        #181c24 40px,
+        #23283a 40px,
+        #23283a 80px
+    );
+}
+
+.center-outer {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.glass-card {
+    background: rgba(35, 40, 58, 0.85);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+    backdrop-filter: blur(8px);
+    border-radius: 18px;
+    border: 1.5px solid rgba(127, 215, 255, 0.08);
+}
+
+.logo-circle {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #7fd7ff 60%, #4e8cff 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px auto;
+    box-shadow: 0 2px 12px #7fd7ff33;
+}
+.logo-circle.small {
+    width: 38px;
+    height: 38px;
+    margin: 0 12px 0 0;
+}
+.logo-icon {
+    font-size: 2em;
+    color: #181c24;
+    font-family: 'Segoe UI', 'Consolas', monospace;
+}
+
+.avatar-circle {
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, #4e8cff 60%, #7fd7ff 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 16px;
+    box-shadow: 0 2px 8px #4e8cff33;
+}
+.avatar-icon {
+    font-size: 1.5em;
+    color: #181c24;
+}
+
+.profile-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+.profile-username {
+    font-weight: bold;
+    font-size: 1.1em;
+    letter-spacing: 1px;
 }
 
 .container {
@@ -53,6 +212,16 @@ button:hover {
     background: linear-gradient(90deg, #4e8cff 0%, #7fd7ff 100%);
 }
 
+.main-btn {
+    background: linear-gradient(90deg, #7fd7ff 0%, #4e8cff 100%);
+    color: #181c24;
+    font-weight: bold;
+    border-radius: 8px;
+    margin-top: 10px;
+    margin-bottom: 6px;
+    box-shadow: 0 2px 8px #7fd7ff33;
+}
+
 .switch-link {
     text-align: center;
     margin-top: 8px;
@@ -76,8 +245,28 @@ button:hover {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: sticky;
+    top: 18px;
+    z-index: 40;
+    padding: 8px 0;
+    background: transparent;
+    backdrop-filter: blur(4px);
 }
 
+.header-actions { display:flex; align-items:center; gap:12px; }
+.icon-btn { background:transparent; border:none; cursor:pointer; position:relative; padding:6px; font-size:18px; }
+.notif-count { position:absolute; top:2px; right:2px; background:#ff4d6d; color:#fff; font-size:11px; padding:2px 6px; border-radius:12px; }
+.header-username { font-weight:600; margin-right:8px; color: #0d1b2a; }
+
+/* right summary card */
+.dashboard-container { position:relative; }
+.dashboard-right-card { position:absolute; top:110px; right:24px; width:220px; background:#fff; border-radius:8px; padding:14px 16px; box-shadow:0 6px 20px rgba(12,20,40,0.08); text-align:left; }
+.dashboard-right-card h4 { margin:0 0 6px 0; color:#1b6fd3; }
+.xp-large { font-size:1.6em; font-weight:700; color:#0b3550; }
+.xp-sub { font-size:0.9em; color:#6b6f7a; margin-top:6px; }
+.dashboard-right-card .view-profile { display:inline-block; margin-top:8px; color:#1b6fd3; text-decoration:none; cursor:pointer; }
+
+@media (max-width: 1100px) { .dashboard-right-card { display:none; } }
 .logout-btn {
     width: auto;
     padding: 8px 18px;
@@ -86,6 +275,7 @@ button:hover {
     background: #ff6b6b;
     color: #fff;
     margin-left: 12px;
+    box-shadow: 0 2px 8px #ff6b6b33;
 }
 
 .profile-section {
@@ -104,6 +294,7 @@ button:hover {
     margin-left: 10px;
     font-weight: bold;
     font-size: 1em;
+    box-shadow: 0 2px 8px #7fd7ff33;
 }
 
 .xp-bar-container {
@@ -120,6 +311,7 @@ button:hover {
     border-radius: 8px;
     width: 0%;
     transition: width 0.5s;
+    box-shadow: 0 2px 8px #7fd7ff33;
 }
 
 #xp-label {
@@ -133,8 +325,25 @@ button:hover {
 }
 
 .levels-section {
-    margin-top: 24px;
+    margin-top: 18px;
 }
+
+.levels-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin-bottom:8px;
+}
+
+.levels-grid {
+    display:grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 18px;
+}
+
+.level-tier h3 { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+.count-bubble { background:#eef4ff; color:#1a1e2a; padding:2px 8px; border-radius:12px; font-size:0.9em; }
 
 .levels-section ul {
     list-style: none;
@@ -142,28 +351,44 @@ button:hover {
 }
 
 .levels-section li {
-    background: #1a1e2a;
-    margin-bottom: 12px;
-    padding: 14px 18px;
+    background: #fff; /* light-theme base; dark theme will override */
+    color: #222;
+    margin-bottom: 10px;
+    padding: 12px 16px;
     border-radius: 8px;
     cursor: pointer;
-    transition: background 0.2s;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    box-shadow: 0 2px 6px rgba(30,40,80,0.06);
+    border-left: 4px solid rgba(80,160,255,0.2);
 }
 
-.levels-section li:hover {
-    background: #23283a;
+.levels-section li:hover { transform: translateY(-4px); box-shadow: 0 6px 18px rgba(30,40,80,0.08); }
+
+.level-difficulty { font-weight:600; padding:6px 8px; border-radius:8px; font-size:0.85em; margin-right:10px; }
+.beginner-badge { background: linear-gradient(90deg,#dffdf0,#b3f5d3); color:#0a5132; }
+.moderate-badge { background: linear-gradient(90deg,#fff2df,#ffd7a6); color:#663b00; }
+.advanced-badge { background: linear-gradient(90deg,#f2e5ff,#d6c1ff); color:#3e2b5b; }
+
+.level-meta { display:flex; align-items:center; gap:8px; }
+.level-xp { background:#e6f7ff; color:#0b3550; border-radius:6px; padding:4px 8px; font-size:0.9em; margin-left:8px; }
+
+/* completed state */
+.levels-section li.completed { opacity: 0.9; border-left-color: #7fd7ff; transform:none; background: linear-gradient(90deg,#f3fff9,#e6fff0); }
+.levels-section li.completed .level-xp { background:#d0f9e1; color:#065a2f; }
+
+/* difficulty legend badges */
+.legend .badge { display:inline-block; padding:6px 10px; border-radius:8px; font-weight:600; margin-left:8px; }
+.legend .beginner-badge, .legend .moderate-badge, .legend .advanced-badge { box-shadow:0 1px 6px rgba(30,40,80,0.06); }
+
+@media (max-width: 900px) {
+    .levels-grid { grid-template-columns: 1fr; }
 }
 
-.level-xp {
-    background: #7fd7ff;
-    color: #181c24;
-    border-radius: 6px;
-    padding: 2px 8px;
-    font-size: 0.95em;
-    margin-left: 10px;
+@media (max-width: 600px) {
+    .levels-grid { grid-template-columns: 1fr; gap:12px; }
 }
 
 .level-container {
@@ -175,6 +400,7 @@ button:hover {
     border-radius: 8px;
     padding: 14px 16px;
     margin-bottom: 16px;
+    box-shadow: 0 2px 8px #4e8cff22;
 }
 
 pre {
@@ -193,15 +419,21 @@ pre {
     gap: 10px;
 }
 
-#code-editor {
+#code-editor, .editor-highlight {
     min-height: 100px;
     font-family: 'Consolas', monospace;
     font-size: 1em;
     background: #181c24;
     color: #e0e6f0;
-    border: 1px solid #23283a;
+    border: 1.5px solid #4e8cff;
     border-radius: 8px;
     resize: vertical;
+    box-shadow: 0 2px 8px #4e8cff22;
+    transition: border 0.2s;
+}
+#code-editor:focus, .editor-highlight:focus {
+    border: 1.5px solid #7fd7ff;
+    background: #23283a;
 }
 
 .submit-btn {
@@ -209,6 +441,7 @@ pre {
     align-self: flex-end;
     background: #7fd7ff;
     color: #181c24;
+    box-shadow: 0 2px 8px #7fd7ff33;
 }
 
 .hint-btn {
@@ -216,6 +449,7 @@ pre {
     background: #4e8cff;
     color: #fff;
     margin-bottom: 10px;
+    box-shadow: 0 2px 8px #4e8cff33;
 }
 
 #submission-result {
@@ -260,5 +494,13 @@ pre {
     }
     .modal-content {
         padding: 16px 8px;
+    }
+    .logo-circle, .logo-circle.small {
+        width: 38px;
+        height: 38px;
+    }
+    .avatar-circle {
+        width: 32px;
+        height: 32px;
     }
 }

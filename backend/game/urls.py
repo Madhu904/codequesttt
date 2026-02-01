@@ -6,6 +6,7 @@ urlpatterns = [
     path("", views.login_page, name="login_page"),
     path("dashboard/", views.dashboard_page, name="dashboard_page"),
     path("level/", views.level_page, name="level_page"),
+    path("profile_page/", views.profile_page, name="profile_page"),
 
     # ---------------- API ----------------
     path("signup/", views.signup, name="signup"),

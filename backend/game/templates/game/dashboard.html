@@ -4,42 +4,88 @@
 <head>
     <meta charset="UTF-8">
     <title>CodeQuest - Dashboard</title>
-
-    <!-- Django static CSS link -->
-    <link rel="stylesheet" href="{% static 'game/style.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'game/style.css' %}">
 </head>
-<body class="dark-bg">
-
-    <div class="container dashboard-container">
+<body class="light-theme pc-mode pattern-bg">
+    <div class="container dashboard-container glass-card">
         <div class="dashboard-header">
-            <h1 class="game-title">CodeQuest</h1>
-            <button class="logout-btn" onclick="logout()">Logout</button>
-        </div>
-
-        <div class="profile-section">
-            <div>
-                <span id="profile-username"></span>
-                <span id="profile-rank" class="rank-badge"></span>
+            <div class="logo-circle small">
+                <span class="logo-icon">&#128187;</span>
             </div>
-
+            <h1 class="game-title">CodeQuest</h1>
+            <div class="header-actions">
+                <div class="notifications">
+                    <button class="icon-btn" onclick="goProfile()">
+                        <span class="bell-icon">🔔</span>
+                        <span id="notif-count" class="notif-count">0</span>
+                    </button>
+                </div>
+                <div class="user-info">
+                    <span id="header-username" class="header-username">Guest</span>
+                    <div class="avatar-circle small">
+                        <span class="avatar-icon">&#128100;</span>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+        <div class="profile-section">
+            <div class="profile-row">
+                <div class="avatar-circle">
+                    <span class="avatar-icon">&#128100;</span>
+                </div>
+                <div>
+                    <span id="profile-username" class="profile-username"></span>
+                    <span id="profile-rank" class="rank-badge"></span>
+                </div>
+            </div>
             <div class="xp-bar-container">
                 <div id="xp-bar" class="xp-bar"></div>
                 <span id="xp-label"></span>
             </div>
-
             <div>
                 <span>Language: </span>
-                <span id="profile-language"></span>
+                <select id="language-select">
+                    <option value="python">Python</option>
+                    <option value="java">Java</option>
+                </select>
+                <button id="language-save" onclick="changeLanguage()">Change</button>
+                <span id="profile-language" style="display:none"></span>
             </div>
         </div>
-
         <div class="levels-section">
-            <h2>Levels</h2>
-            <ul id="levels-list"></ul>
+            <div class="levels-header">
+                <h2>Levels <small id="levels-summary" style="font-weight:normal;color:#6b6f7a;margin-left:8px;"></small></h2>
+                <div class="legend">
+                    <span class="badge beginner-badge">Beginner</span>
+                    <span class="badge moderate-badge">Moderate</span>
+                    <span class="badge advanced-badge">Advanced</span>
+                </div>
+            </div>
+            <!-- small right-side summary card (matches attached mock) -->
+            <div class="dashboard-right-card">
+                <h4>XP</h4>
+                <div class="xp-large"><span id="xp-card-value">0</span> <small>XP</small></div>
+                <div class="xp-percent"><span id="xp-card-percent">0%</span> complete</div>
+                <div class="xp-sub">Total XP</div>
+                <a class="view-profile" onclick="goProfile()">View profile</a>
+            </div>
+            <div class="levels-grid">
+                <div class="level-tier">
+                    <h3>Beginner <span id="beginner-count" class="count-bubble"></span></h3>
+                    <ul id="beginner-list"></ul>
+                </div>
+                <div class="level-tier">
+                    <h3>Moderate <span id="moderate-count" class="count-bubble"></span></h3>
+                    <ul id="moderate-list"></ul>
+                </div>
+                <div class="level-tier">
+                    <h3>Advanced <span id="advanced-count" class="count-bubble"></span></h3>
+                    <ul id="advanced-list"></ul>
+                </div>
+            </div>
         </div>
     </div>
-
-    <!-- Django static JS link -->
     <script src="{% static 'game/app.js' %}"></script>
 </body>
 </html>

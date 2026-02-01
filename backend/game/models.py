@@ -42,7 +42,17 @@ class Level(models.Model):
 
     hint = models.TextField()
     quiz = models.TextField()
-    answer = models.TextField()
+    correct_answer = models.TextField()
+
+    difficulty = models.CharField(
+        max_length=10,
+        choices=[
+            ("beginner", "Beginner"),
+            ("moderate", "Moderate"),
+            ("advanced", "Advanced"),
+        ],
+        default="beginner",
+    )
 
     language = models.CharField(
         max_length=10,

@@ -1,36 +1,38 @@
 {% load static %}
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>CodeQuest - Login</title>
-    <link rel="stylesheet" href="{% static 'game/style.css' %}">
-
+    <link rel="stylesheet" type="text/css" href="{% static 'game/style.css' %}">
 </head>
-<body class="dark-bg">
-    <div class="container login-container">
-        <h1 class="game-title">CodeQuest</h1>
-        <div id="login-form">
-            <input type="text" id="login-username" placeholder="Username" autocomplete="username">
-            <input type="password" id="login-password" placeholder="Password" autocomplete="current-password">
-            <button onclick="login()">Login</button>
-            <p class="switch-link">No account? <a href="#" onclick="showSignup()">Sign up</a></p>
-            <div id="login-error" class="error-msg"></div>
-        </div>
-        <div id="signup-form" style="display:none;">
-            <input type="text" id="signup-username" placeholder="Username" autocomplete="username">
-            <input type="password" id="signup-password" placeholder="Password" autocomplete="new-password">
-            <select id="signup-language">
-                <option value="python">Python</option>
-                <option value="java">Java</option>
-            </select>
-            <button onclick="signup()">Sign Up</button>
-            <p class="switch-link">Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
-            <div id="signup-error" class="error-msg"></div>
+<body class="light-theme pc-mode">
+    <div class="center-outer">
+        <div class="container login-container glass-card">
+            <div class="logo-circle">
+                <span class="logo-icon">&#128187;</span>
+            </div>
+            <h1 class="game-title">CodeQuest</h1>
+            <div id="login-form">
+                <input type="text" id="login-username" placeholder="Username" autocomplete="username">
+                <input type="password" id="login-password" placeholder="Password" autocomplete="current-password">
+                <button class="main-btn" onclick="login()">Login</button>
+                <p class="switch-link">No account? <a href="#" onclick="showSignup()">Sign up</a></p>
+                <div id="login-error" class="error-msg"></div>
+            </div>
+            <div id="signup-form" style="display:none;">
+                <input type="text" id="signup-username" placeholder="Username" autocomplete="username">
+                <input type="password" id="signup-password" placeholder="Password" autocomplete="new-password">
+                <select id="signup-language">
+                    <option value="python">Python</option>
+                    <option value="java">Java</option>
+                </select>
+                <button class="main-btn" onclick="signup()">Sign Up</button>
+                <p class="switch-link">Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+                <div id="signup-error" class="error-msg"></div>
+            </div>
         </div>
     </div>
     <script src="{% static 'game/app.js' %}"></script>
-
 </body>
 </html>

@@ -21,6 +21,6 @@ urlpatterns = [
     path("admin/", admin.site.urls),
 
     # Pages + API come from game app
-    path("", include("game.urls")),
+    path("game/", include("game.urls")),
 ]
 
